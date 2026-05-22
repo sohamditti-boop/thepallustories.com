@@ -1,10 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Sparkles, BookOpen, Quote, Mail } from "lucide-react";
+import { Home, Sparkles, Quote, Mail } from "lucide-react";
 
 const items = [
   { to: "/", label: "Home", icon: Home },
   { to: "/collections", label: "Collection", icon: Sparkles },
-  { to: "/about", label: "Our Story", icon: BookOpen },
   { to: "/testimonials", label: "Reviews", icon: Quote },
   { to: "/contact", label: "Contact", icon: Mail },
 ] as const;
@@ -21,8 +20,7 @@ export function BottomNav() {
         paddingBottom: "env(safe-area-inset-bottom)",
       }}
     >
-      <ul className="flex items-end justify-between px-3 pt-2 pb-2">
-        {items.map(({ to, label, icon: Icon }) => {
+      <ul className="flex items-end justify-evenly px-4 pt-2 pb-2 max-w-md mx-auto">{items.map(({ to, label, icon: Icon }) => {
           const active = to === "/" ? pathname === "/" : pathname.startsWith(to);
           return (
             <li key={to} className="flex-1">
